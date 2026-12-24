@@ -58,6 +58,7 @@ function main(): void {
   if (!outDir) fail("MAKEFUN_OUTPUT_DIR is not set");
   mkdirSync(outDir, { recursive: true });
   const dest = join(outDir, "BOUNTY.json");
+  if (resolve(dest) === resolve(source)) fail("output BOUNTY.json must differ from source");
   copyFileSync(source, dest);
   chmodSync(dest, 0o644); // the copied file only, never the directory
   console.log(`santa-gps-bring-update: wrote ${dest} naming ${SPONSOR_SLUG}`);
